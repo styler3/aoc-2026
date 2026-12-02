@@ -1,3 +1,6 @@
+use std::collections::HashMap;
+use std::iter;
+
 fn position(c: &char) -> i32 {
     match c {
         'r' => 0,
@@ -39,11 +42,39 @@ pub fn part1(input: &[char]) {
     println!("{total}")
 }
 
+pub fn rearrange(input: &[char]) -> Vec<char> {
+    let mut counts: HashMap<char, usize> = HashMap::new();
+    for value in input {
+        counts
+            .entry(*value)
+            .and_modify(|count| *count += 1)
+            .or_insert(1);
+    }
+
+    let mut ideal_order: Vec<char> = Vec::new();
+
+    for instruction in ['r', 'v', 'b', 'g', 'y', 'o'] {
+        let count = match counts.get(&instruction) {
+            None => 0,
+            Some(&count) => count,
+        };
+        ideal_order.extend(iter::repeat(instruction).take(count));
+    }
+
+    ideal_order
+}
+
+pub fn part2(input: &[char]) {
+    let ideal_order = rearrange(input);
+    part1(&ideal_order);
+}
+
 pub fn main(part: u8, puzzle_input: &str) {
     let input = parse(puzzle_input);
 
     match part {
         1 => part1(&input),
+        2 => part2(&input),
         _ => panic!("Unimplemented part"),
     }
 }
