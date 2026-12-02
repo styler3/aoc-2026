@@ -20,7 +20,10 @@ fn part1(input: &[u32]) {
     let mut pairs: Vec<(u32, u32)> = counts.into_iter().collect();
     pairs.sort_by_key(|&(_, count)| Reverse(count));
 
-    let result: u32 = pairs.iter().take(3).fold(1, |total, &(value, _count)| total * value);
+    let result: u32 = pairs
+        .iter()
+        .take(3)
+        .fold(1, |total, &(value, _count)| total * value);
 
     println!("{result}");
 }
@@ -37,7 +40,10 @@ fn part2(input: &[u32]) {
     let mut pairs: Vec<(u32, u32)> = counts.into_iter().collect();
     pairs.sort_by_key(|&(_, count)| count);
 
-    let result: u32 = pairs.iter().take(3).fold(1, |total, &(value, _count)| total * value);
+    let result: u32 = pairs
+        .iter()
+        .take(3)
+        .fold(1, |total, &(value, _count)| total * value);
 
     println!("{result}");
 }
