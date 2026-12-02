@@ -2,6 +2,7 @@ use clap::Parser;
 use std::fs;
 
 mod day01;
+mod day02;
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
@@ -32,6 +33,7 @@ fn main() {
 
     match day {
         1 => day01::main(part, &puzzle_input),
+        2 => day02::main(part, &puzzle_input),
         _ => panic!("Unimplemented day"),
     }
 }
